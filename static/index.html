@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>🏆 2026 世界杯预测</title>
+<style>
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --green: #10b981;
+  --red: #ef4444;
+  --orange: #f59e0b;
+  --gray: #94a3b8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.5;
+}
+.container { max-width: 768px; margin: 0 auto; padding: 12px; }
+header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white; padding: 20px 16px; border-radius: 12px; margin-bottom: 16px;
+  text-align: center;
+}
+header h1 { font-size: 22px; margin-bottom: 4px; }
+header .subtitle { font-size: 13px; opacity: 0.9; }
+.tabs {
+  display: flex; gap: 4px; margin-bottom: 12px; overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--card); padding: 4px; border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.tab {
+  flex: 1; min-width: 70px; padding: 10px 6px; background: transparent;
+  border: none; border-radius: 6px; font-size: 13px; font-weight: 500;
+  cursor: pointer; color: var(--text-muted); white-space: nowrap;
+  transition: all 0.2s;
+}
+.tab.active { background: var(--primary); color: white; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.card {
+  background: var(--card); border-radius: 10px; padding: 12px;
+  margin-bottom: 8px; border: 1px solid var(--border);
+}
+.match-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+  gap: 8px;
+}
+.match-row:last-child { border-bottom: none; }
+.match-teams { flex: 1; }
+.match-teams .team { font-size: 14px; font-weight: 500; }
+.match-teams .group-tag {
+  display: inline-block; font-size: 10px; color: var(--text-muted);
+  background: var(--bg); padding: 1px 5px; border-radius: 3px; margin-right: 4px;
+}
+.score-pred { text-align: center; min-width: 80px; }
+.score-pred .score {
+  font-size: 18px; font-weight: 700; color: var(--primary);
+}
+.score-pred .prob {
+  font-size: 11px; color: var(--text-muted); margin-top: 2px;
+}
+.prob-bars { display: flex; gap: 4px; margin-top: 6px; }
+.prob-bar {
+  height: 4px; border-radius: 2px; flex: 1;
+}
+.prob-bar.win { background: var(--green); }
+.prob-bar.draw { background: var(--gray); }
+.prob-bar.loss { background: var(--red); }
+.prob-labels {
+  display: flex; justify-content: space-between; font-size: 10px;
+  color: var(--text-muted); margin-top: 2px;
+}
+.champ-row {
+  display: flex; align-items: center; padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.champ-row:last-child { border-bottom: none; }
+.champ-rank {
+  font-size: 18px; font-weight: 700; color: var(--primary);
+  min-width: 32px;
+}
+.champ-rank.gold { color: #d97706; }
+.champ-name { flex: 1; font-size: 15px; font-weight: 500; }
+.champ-bar-container { flex: 2; height: 16px; background: var(--bg); border-radius: 8px; overflow: hidden; margin: 0 12px; }
+.champ-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-dark)); }
+.champ-prob { min-width: 50px; text-align: right; font-size: 14px; font-weight: 600; }
+.group-card { margin-bottom: 12px; }
+.group-title {
+  font-size: 14px; font-weight: 600; color: var(--primary);
+  padding-bottom: 6px; border-bottom: 2px solid var(--primary);
+  margin-bottom: 8px;
+}
+.standing-row {
+  display: flex; align-items: center; padding: 8px 0; gap: 8px;
+}
+.rank-num { min-width: 20px; font-weight: 700; color: var(--text-muted); }
+.team-name { flex: 1; font-size: 13px; }
+.prob-text { min-width: 50px; text-align: right; font-weight: 600; }
+.prob-bar-mini { flex: 1; height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+.prob-bar-mini .fill { height: 100%; }
+.advance .fill { background: var(--green); }
+.possible .fill { background: var(--orange); }
+.eliminated { opacity: 0.5; }
+.eliminated .fill { background: var(--gray); }
+.result-row {
+  display: flex; align-items: center; padding: 10px 0;
+  border-bottom: 1px solid var(--border); gap: 8px;
+}
+.result-row:last-child { border-bottom: none; }
+.result-date { font-size: 11px; color: var(--text-muted); min-width: 60px; }
+.result-teams { flex: 1; font-size: 13px; }
+.result-score {
+  background: var(--bg); padding: 4px 10px; border-radius: 4px;
+  font-weight: 700; font-size: 14px; min-width: 60px; text-align: center;
+}
+.picker {
+  display: flex; gap: 8px; margin-bottom: 12px;
+}
+.picker select {
+  flex: 1; padding: 10px; font-size: 14px; border: 1px solid var(--border);
+  border-radius: 6px; background: white; -webkit-appearance: none;
+}
+.detail-card { padding: 16px; }
+.detail-teams {
+  text-align: center; font-size: 18px; font-weight: 600; margin-bottom: 16px;
+}
+.detail-score {
+  text-align: center; font-size: 36px; font-weight: 800; color: var(--primary);
+  margin-bottom: 4px;
+}
+.detail-prob-main { text-align: center; font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+.detail-section { margin-top: 16px; }
+.detail-section-title { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+.score-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+}
+.score-cell {
+  background: var(--bg); padding: 6px 4px; text-align: center;
+  border-radius: 4px; font-size: 11px;
+}
+.score-cell .s { font-weight: 700; font-size: 13px; }
+.score-cell .p { color: var(--text-muted); font-size: 10px; }
+.loading { text-align: center; padding: 30px 0; color: var(--text-muted); }
+.empty { text-align: center; padding: 20px 0; color: var(--text-muted); font-size: 13px; }
+footer {
+  text-align: center; padding: 20px 0; color: var(--text-muted);
+  font-size: 11px;
+}
+.tag {
+  display: inline-block; font-size: 10px; padding: 1px 5px;
+  border-radius: 3px; background: var(--bg); color: var(--text-muted);
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🏆 2026 世界杯预测</h1>
+    <div class="subtitle">Poisson + Dixon-Coles + Elo + GBDT 集成</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="matches">⚽ 赛果</button>
+    <button class="tab" data-tab="groups">📊 小组</button>
+    <button class="tab" data-tab="championship">🏆 冠军</button>
+    <button class="tab" data-tab="detail">🔍 详情</button>
+    <button class="tab" data-tab="results">📅 战报</button>
+  </div>
+
+  <!-- Tab 1: 全部比赛 -->
+  <div class="tab-content active" id="tab-matches">
+    <div class="loading">加载中...</div>
+  </div>
+
+  <!-- Tab 2: 小组赛出线 -->
+  <div class="tab-content" id="tab-groups">
+    <div class="loading">加载中...</div>
+  </div>
+
+  <!-- Tab 3: 冠军概率 -->
+  <div class="tab-content" id="tab-championship">
+    <div class="loading">加载中...</div>
+  </div>
+
+  <!-- Tab 4: 单场详情 -->
+  <div class="tab-content" id="tab-detail">
+    <div class="picker">
+      <select id="team-a-sel"><option>选择主队</option></select>
+      <select id="team-b-sel"><option>选择客队</option></select>
+    </div>
+    <div id="detail-content"><div class="empty">选择两支队伍查看详细预测</div></div>
+  </div>
+
+  <!-- Tab 5: 已开赛战报 -->
+  <div class="tab-content" id="tab-results">
+    <div class="loading">加载中...</div>
+  </div>
+
+  <footer>
+    集成模型: 70% Poisson + 30% GBDT<br>
+    Elo 含已开赛 6 场动态更新
+  </footer>
+</div>
+
+<script>
+// ==================== Tab 切换 ====================
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+  };
+});
+
+// ==================== API 工具 ====================
+const API = '';
+async function fetchJSON(url) {
+  const r = await fetch(API + url);
+  if (!r.ok) throw new Error('API ' + url + ' failed: ' + r.status);
+  return r.json();
+}
+
+// ==================== 全部比赛 ====================
+let allMatches = [];
+let allTeams = [];
+async function loadMatches() {
+  try {
+    const data = await fetchJSON('/api/matches');
+    allMatches = data.matches;
+    const groupsData = await fetchJSON('/api/groups');
+    allTeams = groupsData.groups.flatMap(g => g.teams);
+    renderMatches();
+  } catch (e) {
+    document.getElementById('tab-matches').innerHTML = '<div class="empty">加载失败: ' + e.message + '</div>';
+  }
+}
+function renderMatches() {
+  const html = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'].map(g => {
+    const ms = allMatches.filter(m => m.group === g);
+    const rows = ms.map(m => `
+      <div class="match-row">
+        <div class="match-teams">
+          <div class="team">${m.team_a.cn} <span class="tag">${m.expected_goals_a}</span></div>
+          <div class="team">${m.team_b.cn} <span class="tag">${m.expected_goals_b}</span></div>
+        </div>
+        <div class="score-pred">
+          <div class="score">${m.most_likely_score[0]}-${m.most_likely_score[1]}</div>
+          <div class="prob">${(m.most_likely_prob*100).toFixed(0)}%</div>
+        </div>
+      </div>
+      <div class="prob-bars">
+        <div class="prob-bar win" style="width:${m.p_win*100}%"></div>
+        <div class="prob-bar draw" style="width:${m.p_draw*100}%"></div>
+        <div class="prob-bar loss" style="width:${m.p_loss*100}%"></div>
+      </div>
+      <div class="prob-labels">
+        <span>胜 ${(m.p_win*100).toFixed(0)}%</span>
+        <span>平 ${(m.p_draw*100).toFixed(0)}%</span>
+        <span>负 ${(m.p_loss*100).toFixed(0)}%</span>
+      </div>
+    `).join('');
+    return `<div class="card group-card"><div class="group-title">${g}组</div>${rows}</div>`;
+  }).join('');
+  document.getElementById('tab-matches').innerHTML = html;
+}
+
+// ==================== 小组赛出线 ====================
+async function loadStandings() {
+  try {
+    const data = await fetchJSON('/api/standings?n_sims=1500');
+    const html = data.standings.map(g => {
+      const rows = g.teams.map(t => {
+        const cls = t.advance_prob > 0.55 ? 'advance' : (t.advance_prob > 0.3 ? 'possible' : 'eliminated');
+        return `
+          <div class="standing-row ${cls}">
+            <div class="rank-num">${t.rank}</div>
+            <div class="team-name">${t.cn}</div>
+            <div class="prob-bar-mini"><div class="fill" style="width:${t.advance_prob*100}%"></div></div>
+            <div class="prob-text">${(t.advance_prob*100).toFixed(0)}%</div>
+          </div>
+        `;
+      }).join('');
+      return `<div class="card"><div class="group-title">${g.group}组</div>${rows}</div>`;
+    }).join('');
+    document.getElementById('tab-groups').innerHTML = html;
+  } catch (e) {
+    document.getElementById('tab-groups').innerHTML = '<div class="empty">加载失败</div>';
+  }
+}
+
+// ==================== 冠军概率 ====================
+async function loadChampionship() {
+  try {
+    const data = await fetchJSON('/api/championship?n_sims=500');
+    const rows = data.championship.map((c, i) => {
+      const cls = i === 0 ? 'gold' : '';
+      return `
+        <div class="champ-row">
+          <div class="champ-rank ${cls}">#${i+1}</div>
+          <div class="champ-name">${c.cn}</div>
+          <div class="champ-bar-container"><div class="champ-bar" style="width:${c.prob*100}%"></div></div>
+          <div class="champ-prob">${(c.prob*100).toFixed(1)}%</div>
+        </div>
+      `;
+    }).join('');
+    document.getElementById('tab-championship').innerHTML = `
+      <div class="card">${rows}</div>
+      <div class="empty">基于 500 次蒙特卡洛模拟</div>
+    `;
+  } catch (e) {
+    document.getElementById('tab-championship').innerHTML = '<div class="empty">加载失败</div>';
+  }
+}
+
+// ==================== 单场详情 ====================
+async function loadTeamPicker() {
+  try {
+    const data = await fetchJSON('/api/groups');
+    allTeams = data.groups.flatMap(g => g.teams);
+    const opts = allTeams.map(t => `<option value="${t.en}">${t.cn}</option>`).join('');
+    document.getElementById('team-a-sel').innerHTML = '<option value="">主队</option>' + opts;
+    document.getElementById('team-b-sel').innerHTML = '<option value="">客队</option>' + opts;
+    document.getElementById('team-a-sel').onchange = onDetailChange;
+    document.getElementById('team-b-sel').onchange = onDetailChange;
+  } catch (e) {}
+}
+async function onDetailChange() {
+  const a = document.getElementById('team-a-sel').value;
+  const b = document.getElementById('team-b-sel').value;
+  if (!a || !b || a === b) {
+    document.getElementById('detail-content').innerHTML = '<div class="empty">选择两支不同队伍</div>';
+    return;
+  }
+  try {
+    const data = await fetchJSON(`/api/predict?team_a=${a}&team_b=${b}`);
+    renderDetail(data);
+  } catch (e) {
+    document.getElementById('detail-content').innerHTML = '<div class="empty">加载失败</div>';
+  }
+}
+function renderDetail(d) {
+  // 取前 12 个最高概率比分
+  const topScores = Object.entries(d.score_probs).sort((a, b) => b[1] - a[1]).slice(0, 12);
+  const scoreGrid = topScores.map(([s, p]) => `
+    <div class="score-cell">
+      <div class="s">${s}</div>
+      <div class="p">${(p*100).toFixed(1)}%</div>
+    </div>
+  `).join('');
+  const w = d.ensemble_weights || {};
+  const weights = `Poisson ${(w.poisson*100||0).toFixed(0)}% + GBDT ${(w.gbdt*100||0).toFixed(0)}%`;
+  document.getElementById('detail-content').innerHTML = `
+    <div class="card detail-card">
+      <div class="detail-teams">${d.team_a.cn} <span style="color:var(--text-muted);font-size:14px">vs</span> ${d.team_b.cn}</div>
+      <div class="detail-score">${d.most_likely_score[0]} - ${d.most_likely_score[1]}</div>
+      <div class="detail-prob-main">最可能比分 · 概率 ${(d.most_likely_prob*100).toFixed(1)}%</div>
+      <div class="prob-bars">
+        <div class="prob-bar win" style="width:${d.p_win*100}%"></div>
+        <div class="prob-bar draw" style="width:${d.p_draw*100}%"></div>
+        <div class="prob-bar loss" style="width:${d.p_loss*100}%"></div>
+      </div>
+      <div class="prob-labels">
+        <span>${d.team_a.cn}胜 ${(d.p_win*100).toFixed(0)}%</span>
+        <span>平 ${(d.p_draw*100).toFixed(0)}%</span>
+        <span>${d.team_b.cn}胜 ${(d.p_loss*100).toFixed(0)}%</span>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">近况分 (0-10) · ${d.team_a.cn}: ${d.form_a} · ${d.team_b.cn}: ${d.form_b}</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">TOP 12 比分概率</div>
+        <div class="score-grid">${scoreGrid}</div>
+      </div>
+      <div class="detail-section" style="font-size:11px;color:var(--text-muted)">
+        集成权重: ${weights}
+      </div>
+    </div>
+  `;
+}
+
+// ==================== 已开赛战报 ====================
+async function loadResults() {
+  try {
+    const data = await fetchJSON('/api/results');
+    if (data.results.length === 0) {
+      document.getElementById('tab-results').innerHTML = '<div class="empty">暂无已开赛结果</div>';
+      return;
+    }
+    const rows = data.results.map(r => `
+      <div class="result-row">
+        <div class="result-date">${r.date.slice(5)}</div>
+        <div class="result-teams">
+          ${r.team_a.cn} <span style="color:var(--text-muted)">vs</span> ${r.team_b.cn}<br>
+          <span style="font-size:11px;color:var(--text-muted)">${r.group}组</span>
+        </div>
+        <div class="result-score">${r.score_a} - ${r.score_b}</div>
+      </div>
+    `).join('');
+    document.getElementById('tab-results').innerHTML = `
+      <div class="card">${rows}</div>
+      <div class="empty">已结束 ${data.total_finished} 场 / 总共 ${data.total_scheduled} 场</div>
+    `;
+  } catch (e) {
+    document.getElementById('tab-results').innerHTML = '<div class="empty">加载失败</div>';
+  }
+}
+
+// ==================== 启动 ====================
+loadMatches();
+loadStandings();
+loadChampionship();
+loadTeamPicker();
+loadResults();
+</script>
+</body>
+</html>

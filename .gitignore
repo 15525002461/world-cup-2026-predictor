@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.pytest_cache/
+
+# 临时/备份
+predict_v1_backup.py
+report.txt
+*.bak
+
+# 运行时缓存 (1h TTL, 可重新生成)
+championship_cache.json
+standings_cache.json
+
+# 实时数据缓存 (会过期, 让 train_xgb / results.py 重新拉)
+results_cache.json
+
+# macOS
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
